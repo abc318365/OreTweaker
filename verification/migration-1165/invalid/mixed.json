@@ -1,0 +1,36 @@
+{
+  "oreConfig": [
+    {
+      "ore": "minecraft:black_concrete",
+      "fillers": [
+        "minecraft:end_stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 24,
+      "maxY": 72,
+      "maxVeinSize": 4,
+      "spawnRate": 200,
+      "replace": false,
+      "biomeFilters": {
+        "biomeWhitelist": [
+          "END"
+        ]
+      }
+    },
+    {
+      "ore": "minecraft:red_concrete",
+      "fillers": [
+        "minecraft:end_stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 24,
+      "maxY": 72,
+      "maxVeinSize": 4,
+      "spawnRate": 200,
+      "replace": false,
+      "biomeWhitelist": [
+        "OVERWORLD"
+      ]
+    }
+  ]
+}

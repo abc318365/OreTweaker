@@ -54,6 +54,43 @@ class JSONHandlerTest {
         assertFalse(rules.get(1).disabled());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "\"biomeWhitelist\":[\"MOUNTAIN\"]",
+            "\"biomeBlacklist\":[\"END\"]",
+            "\"biomeFilter\":{\"biomeWhitelist\":[\"MOUNTAIN\"]}",
+            "\"BiomeFilters\":{\"biomeBlacklist\":[\"END\"]}",
+            "\"biomeFilters\":{\"biomeWhiteList\":[\"MOUNTAIN\"]}",
+            "\"biomeFilters\":{\"blacklist\":[\"END\"]}"
+    })
+    void misplacedSelectorsNeverBecomeUnrestrictedPlacements(String filters) {
+        String mixed = RULE.replace("\"biomeFilters\":{\"biomeWhitelist\":[\"OVERWORLD\"],\"biomeBlacklist\":[]}", filters);
+        var error = assertThrows(IllegalArgumentException.class,
+                () -> JSONHandler.parse(new StringReader(file(RULE + "," + mixed)), "mixed.json"));
+        assertTrue(error.getMessage().contains("mixed.json oreConfig[1]"));
+        assertTrue(error.getMessage().contains("biomeFilters"));
+    }
+
+    @Test
+    void fileLevelFiltersAreNotSilentlyIgnored() {
+        var text = "{\"biomeFilters\":{\"biomeWhitelist\":[\"END\"]},\"oreConfig\":[" + RULE + "]}";
+        var error = assertThrows(IllegalArgumentException.class,
+                () -> JSONHandler.parse(new StringReader(text), "mixed.json"));
+        assertTrue(error.getMessage().contains("Misplaced biomeFilters"));
+    }
+
+    @Test
+    void keepRemovalTemplatesAndUnrelatedPackMetadata() throws IOException {
+        var removal = parse("""
+                {"ore":"minecraft:iron_ore","minY":-1,"maxY":-1,"maxVeinSize":-1,"spawnRate":-1,
+                 "biomeWhitelist":[],"biomeBlacklist":[]}
+                """);
+        assertTrue(removal.disabled());
+        assertTrue(removal.entry().isReplace());
+        var rule = parse(RULE.replace("\"biomeWhitelist\"", "\"_comment\":\"keep\",\"biomeWhitelist\""));
+        assertEquals(List.of("OVERWORLD"), rule.entry().getBiomeFilter().getBiomeWhitelist());
+    }
+
     @Test
     void wikiDisableExampleDefaultsToRemoval() throws IOException {
         var rule = parse("""

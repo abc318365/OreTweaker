@@ -1,5 +1,11 @@
 # Community port for Minecraft 1.20.1
 
+## 3.5.0-community.3 (preview)
+
+- Prevent misplaced biome lists from silently becoming unrestricted deposits. Check the log before using an existing world. Invalid files are skipped as a unit.
+- Add an [offline tool for 1.16.5](docs/MIGRATING-1165.md). It creates a draft ZIP only on request. No pack files are modified.
+- Document [parser and in-game comparisons](docs/VALIDATION.md#legacy-filter-migration) including a deliberately mixed configuration.
+
 ## 3.5.0-community.2 (preview)
 
 - Restore dense legacy ore rules, including 500 attempts per filler. Keep a single placement for each filler and reject rates over 1,024.
@@ -33,4 +39,4 @@
 * Bumped to latest and greatest forge, so we can use updated MOUNTAIN tag.  
   
   
--Ewy  
+-Ewy

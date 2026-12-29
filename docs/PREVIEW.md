@@ -1,14 +1,16 @@
-# 3.5.0-community.2 · Single-player preview
+# 3.5.0-community.3 · Single-player preview
 
-[Download OreTweaker-1.20.1-3.5.0-community.2.jar](https://raw.githubusercontent.com/abc318365/OreTweaker/refs/heads/preview/forge-1.20.1/preview/OreTweaker-1.20.1-3.5.0-community.2.jar) from the `preview/forge-1.20.1` distribution branch. This community build is intended for **Minecraft Java 1.20.1 single-player testing on Forge**. Dedicated servers, online multiplayer, arbitrary modpack upgrades and ordinary launcher profiles have not been verified. Make a backup first.
+[Download OreTweaker-1.20.1-3.5.0-community.3.jar](https://raw.githubusercontent.com/abc318365/OreTweaker/refs/heads/preview/forge-1.20.1/preview/OreTweaker-1.20.1-3.5.0-community.3.jar) from the `preview/forge-1.20.1` distribution branch. This community build is intended for **Minecraft Java 1.20.1 single-player testing on Forge**. Dedicated servers, online multiplayer, arbitrary modpack upgrades and ordinary launcher profiles have not been verified. Make a backup first.
 
 | File | SHA-256 |
 | --- | --- |
-| `OreTweaker-1.20.1-3.5.0-community.2.jar` | `5ed192ef5c1dd4dee131660319a4fa975825ac7bbc290c1df59ee4b15be5fb4b` |
+| `OreTweaker-1.20.1-3.5.0-community.3.jar` | `aa7b637136860a2811c230820595dc070d1d5ce24b5d4601019547958de39070` |
 
 Use `sha256sum` on Linux, `shasum -a 256` on macOS or `Get-FileHash -Algorithm SHA256` on Windows. Compare the digest before putting the JAR in an isolated instance.
 
-**3.5.0-community.2** restores support for legacy rules above 256 attempts. Before updating, check whether you had split those rules into smaller ones. Old files that were skipped can now take effect. See the [offline check](CHECKING-PACKS.md) and [comparison with 1.18.2](VALIDATION.md#high-count-placements). This JAR ran in a Forge 47.4.32 development client with Java 17. Prior testing on 47.2.0 used earlier JARs.
+**3.5.0-community.3** catches misplaced biome whitelist and blacklist fields. Inspect your pack with the [same parser](CHECKING-PACKS.md) before generating new chunks. An invalid file is skipped in full. The [1.16.5 conversion tool](MIGRATING-1165.md) is optional and independent of the game. The distribution JAR ran in a Forge 47.4.32 development client using Java 17. See the [new comparison](VALIDATION.md#legacy-filter-migration).
+
+[3.5.0-community.2](https://github.com/abc318365/OreTweaker/tree/acdaacffd5de3b433993f2c58996733f4042d41f) restored support for legacy rules above 256 attempts. Before updating, check whether you had split those rules into smaller ones. Old files that were skipped can now take effect. See the [offline check](CHECKING-PACKS.md) and [comparison with 1.18.2](VALIDATION.md#high-count-placements). This JAR ran in a Forge 47.4.32 development client with Java 17. Prior testing on 47.2.0 used earlier JARs.
 
 ## Earlier preview
 

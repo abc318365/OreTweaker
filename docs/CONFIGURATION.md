@@ -2,6 +2,8 @@
 
 ## Moving an existing pack
 
+The following steps are for 3.x files. For Minecraft 1.16.5 use the [2.x conversion guide](MIGRATING-1165.md). Keep `biomeWhitelist` and `biomeBlacklist` inside each active entry's `biomeFilters` object. Avoid singular `biomeFilter` and case changes such as `biomeWhiteList`. The parser checks common misplaced keys and skips affected files. This does not validate every unknown field.
+
 1. Back up the world and `config/oretweaker`. Start the new instance once and close it.
 2. Move the generated `data` directory to `backup`. Copy the whole old 3.x `data` directory into its place. Do not merge duplicate default sets. The directory is searched recursively in sorted path order.
 3. Check the block IDs of ported mods. Copy your `GENERATOR` settings. Keep both `TEMPLATES` switches false unless you intend to restore missing files. A true switch is reset after generation. Existing JSON files are preserved.

@@ -4,6 +4,8 @@ Run [RuleAudit.java](../verification/RuleAudit.java) against a copy of `config/o
 
 It cannot validate registered block IDs, biome tags or missing mods. A syntactically valid typo may still produce a warning when the world loads. Check `logs/latest.log` and enter a disposable world before making changes to a live pack.
 
+**Legacy formats.** If you see `Found 2.x filler`, check the original Minecraft version before converting a [1.16.5 copy](MIGRATING-1165.md). If you see `Misplaced biomeWhitelist` or `Misplaced biomeBlacklist`, move that list into the relevant entry's `biomeFilters` object. Use the current preview JAR. Older JARs can silently drop these restrictions.
+
 ## Run the check
 
 Use JDK 17, the preview JAR, and the Gson 2.10 JAR already in your installation's `libraries/com/google/code/gson/gson/` folder. From the source root, set the three paths to point to local files. The class directory can be outside the instance.
