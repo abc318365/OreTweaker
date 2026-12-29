@@ -43,6 +43,17 @@ class JSONHandlerTest {
         assertEquals(max, rule.entry().getMaxY());
     }
 
+    @ParameterizedTest
+    @ValueSource(floats = {256, 256.75f, 257, 500, 1024})
+    void denseRulesStayInTheFileAlongsideOrdinaryRules(float rate) throws IOException {
+        String dense = RULE.replace("0.11111111", Float.toString(rate));
+        var rules = JSONHandler.parse(new StringReader(file(RULE + "," + dense)), "dense.json");
+        assertEquals(2, rules.size());
+        assertEquals(0.11111111f, rules.get(0).entry().getSpawnRate());
+        assertEquals(rate, rules.get(1).entry().getSpawnRate());
+        assertFalse(rules.get(1).disabled());
+    }
+
     @Test
     void wikiDisableExampleDefaultsToRemoval() throws IOException {
         var rule = parse("""
@@ -133,7 +144,7 @@ class JSONHandlerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"TRIANGLE,UNKNOWN", "0.11111111,0", "0.11111111,257", "0.5,1.1",
+    @CsvSource({"TRIANGLE,UNKNOWN", "0.11111111,0", "0.11111111,1025", "0.5,1.1",
             "-144,99", "STONE_ORE_REPLACEABLES,' '", "true,123"})
     void invalidRulesIdentifyTheirEntry(String from, String to) {
         var error = assertThrows(IllegalArgumentException.class, () -> parse(RULE.replace(from, to)));

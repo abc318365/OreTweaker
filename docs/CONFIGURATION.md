@@ -52,11 +52,17 @@ Each file contains an object with one `oreConfig` array. Multiple entries may us
 | `distribution` | `UNIFORM` picks heights evenly. `TRIANGLE` concentrates near the middle. `NONE` omits the height placement step. |
 | `minY`, `maxY` | Absolute endpoints for the origin of each placement. Either can be −1. Both at −1 mark a disabled entry. |
 | `maxVeinSize` | Vanilla size parameter from 1 to 64. Shapes can produce fewer blocks than this value. |
-| `spawnRate` | Above 0 through 256. Values at least 1 use the integer part as the attempt count. Below 1 the reciprocal is truncated for vanilla's one-in-N rarity filter. A value of 0.25 means one attempt every four chunks on average. |
+| `spawnRate` | Above 0 through 1,024 per chunk per filler. Values at least 1 use the integer part as the attempt count. Below 1 the reciprocal is truncated for vanilla's one-in-N rarity filter. A value of 0.25 means one attempt every four chunks on average. |
 | `discardChanceOnAirExposure` | Probability from 0 to 1 of discarding an exposed ore position. |
 | `biomeFilters` | Optional object containing `biomeWhitelist` and `biomeBlacklist` arrays. A nonempty whitelist takes precedence. Empty lists allow all biomes. These lists restrict new placements only. |
 
 To remove a feature without adding another, use the [disable template](../README.md#disable-a-duplicate-ore). The 3.x sentinels `spawnRate = -1`, `maxVeinSize = -1` or both heights at −1 suppress new placements. For legacy removal-only examples, omitted `replace` defaults to true. For active entries it defaults to false.
+
+### High counts in existing packs
+
+One rule can request more than 256 attempts, including a fractional value such as 500.75 which makes 500 attempts. The preview limit is 1,024 to catch extreme inputs. High values increase the cost of generating a new chunk. A matching block and biome are still required. `spawnRate` never specifies a guaranteed number of resulting blocks.
+
+Check for earlier workarounds before updating. A previously rejected file may start applying all of its entries, including removal rules. Avoid leaving both a split workaround and the original file active. Use the [offline check](CHECKING-PACKS.md) and a separate test instance first.
 
 ### Example with a custom filler
 
