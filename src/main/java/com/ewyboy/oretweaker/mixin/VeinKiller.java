@@ -1,20 +1,21 @@
 package com.ewyboy.oretweaker.mixin;
 
 import com.ewyboy.oretweaker.config.Settings;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.NoiseChunk;
+import net.minecraft.world.level.levelgen.OreVeinifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(NoiseGeneratorSettings.class)
+@Mixin(OreVeinifier.class)
 public class VeinKiller {
-
-    @Inject(method = "oreVeinsEnabled()Z", at = @At("RETURN"), cancellable = true)
-    private void oreVeinsEnabled(CallbackInfoReturnable<Boolean> callbackReturnable) {
-        if (Settings.SETTINGS.disbaleLargeVeins.get()) {
-            callbackReturnable.setReturnValue(false);
+    // Leave NoiseGeneratorSettings.oreVeinsEnabled() intact. The worldgen codec reads
+    // that accessor too. A null filler result lets the normal base stone pass through.
+    @Inject(method = "create", at = @At("HEAD"), cancellable = true)
+    private static void oretweaker$disableVeins(CallbackInfoReturnable<NoiseChunk.BlockStateFiller> result) {
+        if (Settings.SPEC.isLoaded() && Settings.SETTINGS.disableLargeVeins.get()) {
+            result.setReturnValue(context -> null);
         }
     }
-
 }

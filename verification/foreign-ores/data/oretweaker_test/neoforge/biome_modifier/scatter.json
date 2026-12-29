@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "features": [
+    "oretweaker_test:scatter"
+  ],
+  "biomes": "#minecraft:is_overworld",
+  "step": "underground_decoration"
+}

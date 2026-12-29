@@ -57,7 +57,7 @@ If a community member engages in unacceptable behavior, the community organizers
 
 ## 7. Reporting Guidelines
 
-If you are subject to or witness unacceptable behavior, or have any other concerns, please notify a community organizer as soon as possible. EwyBoy@gmail.com.
+If you are subject to or witness unacceptable behavior, or have any other concerns, please notify a moderator of the community where it occurred.
 
 
 
@@ -77,7 +77,7 @@ This code of conduct and its related procedures also applies to unacceptable beh
 
 ## 10. Contact info
 
-EwyBoy@gmail.com
+Use the moderation tools of the service hosting the discussion. Please keep port-specific requests separate from the original author.
 
 ## 11. License and attribution
 

@@ -25,7 +25,7 @@ import com.ewyboy.oretweaker.json.template.templates.remove.stones.RemoveAllSton
 import com.ewyboy.oretweaker.json.template.templates.remove.stones.RemoveAllStonesNether;
 import com.ewyboy.oretweaker.json.template.templates.remove.stones.RemoveAllStonesOverworld;
 import com.ewyboy.oretweaker.util.ModLogger;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLPaths;
 
 import java.io.File;
 import java.lang.reflect.Field;

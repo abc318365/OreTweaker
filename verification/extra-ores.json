@@ -1,0 +1,75 @@
+{
+  "oreConfig": [
+    {
+      "ore": "oreport_test:tin_ore",
+      "fillers": [
+        "STONE_ORE_REPLACEABLES"
+      ],
+      "distribution": "UNIFORM",
+      "minY": -48,
+      "maxY": 41,
+      "spawnRate": 32,
+      "maxVeinSize": 12,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": [
+          "#c:is_overworld"
+        ]
+      },
+      "replace": false
+    },
+    {
+      "ore": "oreport_test:silver_ore",
+      "fillers": [
+        "STONE_ORE_REPLACEABLES"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 27,
+      "maxY": 39,
+      "spawnRate": 24,
+      "maxVeinSize": 12,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": [
+          "#c:is_overworld"
+        ]
+      },
+      "replace": false
+    },
+    {
+      "ore": "oreport_test:silver_ore",
+      "fillers": [
+        "STONE_ORE_REPLACEABLES"
+      ],
+      "distribution": "UNIFORM",
+      "minY": -55,
+      "maxY": -41,
+      "spawnRate": 24,
+      "maxVeinSize": 12,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": [
+          "#c:is_overworld"
+        ]
+      },
+      "replace": false
+    },
+    {
+      "ore": "optional:missing_ore",
+      "minY": -1,
+      "maxY": -1,
+      "maxVeinSize": -1,
+      "spawnRate": -1,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": []
+      },
+      "replace": true,
+      "fillers": [],
+      "discardChanceOnAirExposure": -1
+    }
+  ]
+}

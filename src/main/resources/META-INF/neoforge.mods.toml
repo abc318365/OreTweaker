@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+    modId="oretweaker"
+    version="${file.jarVersion}"
+    displayName="Ore Tweaker (Community Port)"
+    credits="Original Ore Tweaker by Eivind Norling (Ewy / EwyBoy)"
+    authors="Ewy and contributors"
+    description="Configure, disable or add underground features with Ore Tweaker 3 JSON files. Unofficial NeoForge 1.21.1 port."
+
+[[mixins]]
+    config="mixins.oretweaker.json"
+
+[[dependencies.oretweaker]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.269,21.2)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.oretweaker]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"

@@ -23,3 +23,7 @@ run
 
 # Files from Forge MDK
 forge*changelog.txt
+
+# Development logs and local migration records
+/logs/
+/.modstride/

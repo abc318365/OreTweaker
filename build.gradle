@@ -1,118 +1,53 @@
-buildscript {
-    repositories {
-        maven { url = 'https://files.minecraftforge.net/maven' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.spongepowered:mixingradle:0.7.+'
-    }
-}
-
 plugins {
-    id 'com.matthewprenger.cursegradle' version '1.4.0'
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
-apply plugin: 'org.spongepowered.mixin'
+group = 'com.ewyboy.oretweaker'
+version = "${minecraft_version}-neoforge-${mod_version}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-version = "${MC_VERSION}-${VERSION}"
-group = "com.ewyboy.${MODID}"
-archivesBaseName = MODNAME
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-minecraft {
-    apply plugin: 'idea'
-    mappings channel: MCP_CHANNEL, version: MCP_MAPPINGS
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.test)
 
     runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                oretweaker {
-                    source sourceSets.main
-                }
-            }
-        }
-
+        client { client() }
         server {
-            workingDirectory project.file('run')
-            mods {
-                oretweaker {
-                    source sourceSets.main
-                }
-            }
+            server()
+            programArgument '--nogui'
         }
+        configureEach {
+            gameDirectory = project.file("run/${name}")
+        }
+    }
 
-        data {
-            workingDirectory project.file('run')
-            mods {
-                oretweaker {
-                    source sourceSets.main
-                }
-            }
-        }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
     }
 }
 
-repositories {
-    maven {
-        url "https://www.cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
-    }
-    mavenCentral()
-}
-
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+repositories { mavenCentral() }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${MC_VERSION}-${FORGE_VERSION}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    implementation fg.deobf("curse.maven:worldstripper-250603:${WORLD_STRIPPER}")
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 
-mixin {
-    add sourceSets.main, 'mixins.oretweaker.refmap.json'
-    config 'mixins.oretweaker.json'
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
+
+test { useJUnitPlatform() }
 
 jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : MODNAME,
-                "Specification-Vendor"    : AUTHOR,
-                "Specification-Version"   : "1",
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : VERSION,
-                "Implementation-Vendor"   : AUTHOR,
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
-        ])
-    }
-}
-
-jar.finalizedBy('reobfJar')
-
-curseforge {
-    if (project.hasProperty('CF_API_KEY')){
-        apiKey = project.getProperty('CF_API_KEY')
-    }
-    project {
-        id = "${PROJECT_ID}"
-        changelogType = 'markdown'
-        changelog = file('CHANGELOG.md')
-        releaseType = "${RELEASE_TYPE}"
-        addGameVersion 'Forge'
-        addGameVersion 'Java 17'
-        addGameVersion '1.18.2'
-        mainArtifact(jar) {
-            displayName = "${MODNAME}-${MC_VERSION}-${VERSION}.jar"
-        }
-    }
+    from('LICENSE.md') { into 'META-INF' }
+    manifest.attributes(
+        'Specification-Title': 'Ore Tweaker',
+        'Specification-Vendor': 'Ewy',
+        'Specification-Version': '3',
+        'Implementation-Title': project.name,
+        'Implementation-Version': mod_version,
+        'Implementation-Vendor': 'Ewy and contributors'
+    )
 }

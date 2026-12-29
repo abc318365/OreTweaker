@@ -1,85 +1,33 @@
 package com.ewyboy.oretweaker.tweaking.construction;
 
-import com.ewyboy.oretweaker.json.JSONHandler;
-import com.ewyboy.oretweaker.json.objects.OreEntry;
-import com.ewyboy.oretweaker.util.ModLogger;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.GenerationStep.Decoration;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.ScatteredOreFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraftforge.common.world.BiomeGenerationSettingsBuilder;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.neoforged.neoforge.common.world.BiomeGenerationSettingsBuilder;
 
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
+import java.util.Set;
 
-public class OreDeconstruction {
+public final class OreDeconstruction {
+    private static final List<Decoration> STEPS = List.of(Decoration.UNDERGROUND_ORES, Decoration.UNDERGROUND_DECORATION);
 
-    public static List<Holder<PlacedFeature>> destroy = new LinkedList<>();
-
-    public static void deconstruct(IEventBus forgeBus) {
-        forgeBus.addListener(EventPriority.LOWEST, OreDeconstruction :: BiomeLoadingEvent);
-    }
-
-    private static final List<GenerationStep.Decoration> decorations = new LinkedList<>();
-
-    static {
-        decorations.add(GenerationStep.Decoration.UNDERGROUND_ORES);
-        decorations.add(GenerationStep.Decoration.UNDERGROUND_DECORATION);
-    }
-
-    public static void BiomeLoadingEvent(BiomeLoadingEvent event) {
-        BiomeGenerationSettingsBuilder biomeBuilder = event.getGeneration();
-        for (GenerationStep.Decoration deco : decorations) {
-            destroyFeature(biomeBuilder.getFeatures(deco), filterFeatures(biomeBuilder.getFeatures(deco)));
+    public static void remove(BiomeGenerationSettingsBuilder generation, Set<ResourceLocation> replacements) {
+        if (replacements.isEmpty()) return;
+        for (Decoration step : STEPS) {
+            generation.getFeatures(step).removeIf(holder -> matches(holder.value(), replacements));
         }
     }
 
-    public static PlacedFeature getFeature(PlacedFeature feature) {
-        return feature;
+    // Match the target block rather than a hard-coded list of vanilla placement IDs.
+    private static boolean matches(PlacedFeature placed, Set<ResourceLocation> replacements) {
+        return placed.getFeatures().anyMatch(feature ->
+                (feature.feature() instanceof OreFeature || feature.feature() instanceof ScatteredOreFeature)
+                    && feature.config() instanceof OreConfiguration ore
+                    && ore.targetStates.stream().anyMatch(target ->
+                        replacements.contains(BuiltInRegistries.BLOCK.getKey(target.state.getBlock()))));
     }
-
-    public static void destroyFeature(List<Holder<PlacedFeature>> features, List<Holder<PlacedFeature>> destroy) {
-        for (Holder<PlacedFeature> feature : destroy) {
-            features.remove(feature);
-        }
-    }
-
-    private static void incinerator(Block targetBlock, Holder<PlacedFeature> targetFeature) {
-        if (targetBlock != null) {
-            ModLogger.debug("Deconstructed ore generation for " + targetBlock.getRegistryName());
-            OreEntry oreEntry = new OreEntry(Objects.requireNonNull(targetBlock.getRegistryName()).toString());
-            if (JSONHandler.containsEntry(oreEntry)) {
-                destroy.add(targetFeature);
-            }
-        }
-    }
-
-    private static List<Holder<PlacedFeature>> filterFeatures(List<Holder<PlacedFeature>> features) {
-        for (Holder<PlacedFeature> feature : features) {
-
-            Block targetBlock;
-            PlacedFeature targetFeature = getFeature(feature.value());
-
-            for (ConfiguredFeature<?, ?> configuredFeature : targetFeature.getFeatures().toList()) {
-                if (configuredFeature.feature() instanceof OreFeature || configuredFeature.feature() instanceof ScatteredOreFeature) {
-                    OreConfiguration config = (OreConfiguration) configuredFeature.config();
-                    for (OreConfiguration.TargetBlockState state : config.targetStates) {
-                        targetBlock = state.state.getBlock();
-                        ModLogger.debug(Objects.requireNonNull(targetBlock.getRegistryName()).toString());
-                        incinerator(targetBlock, feature);
-                    }
-                }
-            }
-        }
-        return destroy;
-    }
-
 }
