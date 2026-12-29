@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "features": [
+    "oretweaker_test:normal"
+  ],
+  "biomes": "#minecraft:is_overworld",
+  "step": "underground_ores"
+}

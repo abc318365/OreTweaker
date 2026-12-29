@@ -4,52 +4,33 @@ import com.ewyboy.oretweaker.config.Settings;
 import com.ewyboy.oretweaker.json.DirectoryHandler;
 import com.ewyboy.oretweaker.json.InfoHandler;
 import com.ewyboy.oretweaker.json.JSONHandler;
-import com.ewyboy.oretweaker.json.template.Templates;
+import com.ewyboy.oretweaker.tweaking.GeneratedPack;
 import com.ewyboy.oretweaker.tweaking.OreManager;
-import com.ewyboy.oretweaker.util.ModLogger;
-import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
-import java.nio.file.Files;
-
-import static com.ewyboy.oretweaker.OreTweaker.MOD_ID;
-
-@Mod(MOD_ID)
+@Mod(OreTweaker.MOD_ID)
 public class OreTweaker {
-
     public static final String MOD_ID = "oretweaker";
-    public static boolean initSetup = false;
 
+    // Forge 47.2.0 constructs mods through a no-argument constructor. The newer
+    // injected FMLJavaModLoadingContext does not extend ModLoadingContext there.
+    @SuppressWarnings("removal")
     public OreTweaker() {
-        isFirstTimeSetup();
-        ignoreServerOnly();
         DirectoryHandler.setup();
-        Settings.setup();
-        Templates.setup();
+        Settings.setup(ModLoadingContext.get());
         InfoHandler.setup();
-        OreManager.setup();
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this :: loadComplete);
+
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        OreManager.SERIALIZERS.register(bus);
+        bus.addListener(GeneratedPack::addPackFinder);
+        bus.addListener(this::loadComplete);
     }
 
-    private static void isFirstTimeSetup() {
-        if (!Files.exists(DirectoryHandler.ORE_TWEAKER_PATH)) {
-            ModLogger.info("Ore Tweaker detected time setup!");
-            initSetup = true;
-        }
+    private void loadComplete(FMLLoadCompleteEvent event) {
+        event.enqueueWork(JSONHandler::loadComplete);
     }
-
-    private void loadComplete(final FMLLoadCompleteEvent event) {
-        JSONHandler.loadComplete();
-    }
-
-    // Make sure the mod being absent on the other network side does not cause the client to display the server as incompatible
-    private void ignoreServerOnly() {
-        ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class, () ->
-                new IExtensionPoint.DisplayTest(() -> "You can write whatever the fuck you want here", (addMeOnRunescape, jamflx) -> jamflx)
-        );
-    }
-
 }

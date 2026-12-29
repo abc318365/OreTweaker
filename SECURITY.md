@@ -1,20 +1,7 @@
-# Security Policy
+# Security and safe testing
 
-All Ore-Tweaker jars are scanned for security flaws and validated before publishing.
-Not that there are to many security risks with installing a Minecraft mod but just to show that my products can be trusted when downloaded from official vendors.
+This branch is an unofficial preview. Back up worlds before changing generation rules. A successful build alone does not establish safety or runtime compatibility.
 
-## Supported Versions
+Review the source and dependency versions, build with the checked-in wrapper, and compare the SHA-256 of any downloaded preview with its accompanying record. Never share complete client or server directories. Remove IP addresses, player identifiers and credentials from diagnostic material.
 
-|    Version   |      Supported     |
-| ------------ | ------------------ |
-| 1.16.5-2.x.x | :heavy_check_mark: |
-| 1.12.x-1.x.x | :x:                |
-| 1.11.x-1.x.x | :x:                |
-| 1.10.x-1.x.x | :x:                |
-| 1.9.x-1.x.x  | :x:                |
-| 1.8.x-1.x.x  | :x:                |
-| 1.7.x-1.x.x  | :x:                |
-
-
-## Reporting an issue at https://github.com/EwyBoy/OreTweaker/issues
-
+If this fork has private vulnerability reporting enabled, use its Security tab for sensitive reports. Keep security details and private logs out of public issues. The original project's support policy applies to its own releases.

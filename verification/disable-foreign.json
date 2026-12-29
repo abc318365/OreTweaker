@@ -1,0 +1,32 @@
+{
+  "oreConfig": [
+    {
+      "ore": "minecraft:brown_concrete",
+      "minY": -1,
+      "maxY": -1,
+      "maxVeinSize": -1,
+      "spawnRate": -1,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": []
+      },
+      "replace": true,
+      "fillers": [],
+      "discardChanceOnAirExposure": -1
+    },
+    {
+      "ore": "minecraft:magenta_concrete",
+      "minY": -1,
+      "maxY": -1,
+      "maxVeinSize": -1,
+      "spawnRate": -1,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": []
+      },
+      "replace": true,
+      "fillers": [],
+      "discardChanceOnAirExposure": -1
+    }
+  ]
+}

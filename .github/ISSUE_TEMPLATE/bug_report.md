@@ -1,29 +1,18 @@
 ---
-name: Bug report
-about: Create a report to make me aware of any issues you may encounter
-title: "[Bug] Relevant title here"
+name: Community port bug report
+about: Describe a reproducible issue with the unofficial Forge 1.20.1 port
+title: "[1.20.1] "
 labels: bug
-assignees: EwyBoy
-
 ---
 
-###### **Minecraft Version**
-> Type here
+### Versions and environment
 
-###### **Forge Version**
-> Type here
+Minecraft, Forge, Ore Tweaker, relevant mods, and single-player or dedicated server.
 
-###### **Mod Version**
-> Type here
+### Reproduction
 
-###### **Describe the bug**
-> Type here
+Include a minimal rule, both generator switches, seed, dimension and coordinates. Mention whether the affected chunks were newly generated.
 
-###### **How to reproduce**
-> Type here
+### Expected and observed behavior
 
-###### **Link to [crashlog](https://gist.github.com/)** *[If Applicable]*
-> Type here
-
-###### **Screenshots / Images**
-> Ctrl + V here
+Include relevant log lines if available. Remove names, addresses and credentials first.

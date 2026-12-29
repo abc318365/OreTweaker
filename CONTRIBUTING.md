@@ -1,18 +1,7 @@
-# Ore-Tweaker #
+# Contributing to this community port
 
-Ore-Tweaker is open-source distributed under the [MIT-License](https://github.com/EwyBoy/OreTweaker/blob/master/LICENSE.md).
+This branch maintains compatibility with [Ore Tweaker 3.4.1](https://github.com/EwyBoy/OreTweaker/tree/186d3e1ad83ba53e58f65b826e4d7772b3abefed). Contributions retain the original [MIT license](LICENSE.md) and attribution. The original author is not responsible for support on this branch.
 
-I encourage you to contribute your ideas, code and problems you may experience while using Ore-Tweaker.  
-There are several ways for you to contribute to the Ore-Tweaker project.
+For a generation issue, start in a disposable world. Include the Minecraft, Forge and mod versions, the smallest JSON file that reproduces the behavior, both generator settings, the seed, dimension, chunk coordinates and whether those chunks were created before or after the change. Redact names, server addresses and authentication data. Use this fork's own discussion or issue channels if enabled. Avoid tagging upstream maintainers for port-specific problems.
 
-If you want to contribute have a look at the [Project Table](https://github.com/EwyBoy/OreTweaker/projects/1?fullscreen=true) and look for the `Help Wanted` tag.
-
-* Contribute by sharing your ideas as feature requests [here](https://github.com/EwyBoy/OreTweaker/issues/new?assignees=EwyBoy&labels=Compatibility+Request&template=compatibility-request.md&title=%5BCompatibility%5D+MOD-NAME).
-* Contribute by reporting any issues or bugs you may encounter [here](https://github.com/EwyBoy/OreTweaker/issues/new?assignees=EwyBoy&labels=bug&template=bug_report.md&title=%5BBug%5D+Relevant+title+here)
-* Contribute by proposing compatibility between Ore-Tweaker and any other mods [here](https://github.com/EwyBoy/OreTweaker/issues/new?assignees=EwyBoy&labels=Compatibility+Request&template=compatibility-request.md&title=%5BCompatibility%5D+MOD-NAME)
-* Contribute by developing for Ore-Tweaker by making a pull-request [here](https://github.com/EwyBoy/OreTweaker/pulls)
-
-All help is very much appreciated.  
-For more info ask in my Discord [here](https://discord.gg/eAsSV8dXX2).
-
--Ewy
+For code changes, preserve existing rule files and avoid adding runtime dependencies without a clear need. Read [the implementation notes](docs/PORTING.md) and [validation guide](docs/VALIDATION.md). Run `./gradlew build` after a meaningful change and exercise the affected in-game path. Include both expected and observed behavior. Mark any unavailable checks explicitly.
