@@ -1,5 +1,11 @@
 # Community port for Minecraft 1.21.1 on NeoForge
 
+## 3.5.0-community.3 (preview)
+
+- Add `/oretweaker coverage <block> [page]` to find biomes without matching underground ore placements in the current dimension.
+- Add `/oretweaker inspect <block> [biome]` to check active features, shared targets and Overworld tags. Both commands require permission level 2 and support Simplified Chinese and English.
+- Keep existing ore rules and default files unchanged. See the [in-game comparison](docs/VALIDATION.md#command-inspection) before using these results to change a pack.
+
 ## 3.5.0-community.2 (preview)
 
 - Lower the NeoForge dependency floor from 21.1.269 to 21.1.122. The Java classes are unchanged.

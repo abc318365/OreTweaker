@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 
 public final class OreDeconstruction {
-    private static final List<Decoration> STEPS = List.of(Decoration.UNDERGROUND_ORES, Decoration.UNDERGROUND_DECORATION);
+    static final List<Decoration> STEPS = List.of(Decoration.UNDERGROUND_ORES, Decoration.UNDERGROUND_DECORATION);
 
     public static void remove(BiomeGenerationSettingsBuilder generation, Set<ResourceLocation> replacements) {
         if (replacements.isEmpty()) return;
@@ -23,7 +23,7 @@ public final class OreDeconstruction {
     }
 
     // Match the target block rather than a hard-coded list of vanilla placement IDs.
-    private static boolean matches(PlacedFeature placed, Set<ResourceLocation> replacements) {
+    static boolean matches(PlacedFeature placed, Set<ResourceLocation> replacements) {
         return placed.getFeatures().anyMatch(feature ->
                 (feature.feature() instanceof OreFeature || feature.feature() instanceof ScatteredOreFeature)
                     && feature.config() instanceof OreConfiguration ore

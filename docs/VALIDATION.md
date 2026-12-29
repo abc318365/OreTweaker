@@ -1,5 +1,27 @@
 # Verification on Minecraft 1.21.1
 
+## Command inspection
+
+The **community.3** JAR was built against NeoForge 21.1.269 with Java 21. A separate **21.1.122** development client loaded it from `mods/` with Terralith 2.5.8 and the [foreign ore fixtures](../verification/foreign-ores/data). The commands were entered through in-game chat. The integrated server loaded 40 placements and 23 replacement targets at both entries. No marker rules from the earlier ocean comparison were present.
+
+1. In the Overworld with the 22 stock files, run `/oretweaker coverage minecraft:iron_ore`. The only unmatched biome was `terralith:deep_warm_ocean`. Pass that ID to `/oretweaker inspect minecraft:iron_ore terralith:deep_warm_ocean`. The command suggested checking `biomeWhitelist`.
+2. Return to the title screen, install the [13 preset files](../examples/terralith-2.5.8/data) over the defaults, reopen the same world and repeat those two queries.
+
+| Iron query | Stock | With preset |
+| --- | ---: | ---: |
+| Possible Overworld biomes with a match | 147 / 148 | 148 / 148 |
+| Matching deep warm ocean placements | 0 | 3 |
+| Vanilla and common Overworld tags for that biome | Both absent | Both absent |
+| Whitelist hint | Shown | Absent |
+
+The three iron placements each also targeted deepslate iron. The command exposed the shared brown concrete target when inspecting the fixture's deep tin in plains, and found the separate scattered magenta concrete placement. Page 999 produced a last-page message. File digests for all 22 rules and the TOML were unchanged by the commands in each profile. These checks measure rules. The separate community.2 test below counted actual blocks.
+
+A test mod queried Brigadier's `canUse` predicate on synthetic command sources. Levels 0 and 1 were denied, 2 and 4 were allowed. This does not test permissions on a public server. The offline client had no external game assets. A local language definition and font subset enabled the visual Simplified Chinese check. All translated messages came from the preview JAR. The external font and test resources are excluded from it.
+
+The initial candidate also exercised English fallback, implicit biome lookup in brushland (three diamond features), and the second page for emerald (23 of 148 covered, 125 missing, page 2 of 21). Nine targeted tests passed on that candidate. Only the command class and Chinese messages changed afterward to improve wording and add the hint. The changed message test passed again and the final JAR produced the Chinese results above. Earlier world generation and migration runs were not repeated.
+
+A separate static comparison with an installed 21.1.269 dedicated runtime found no unresolved referenced methods or fields in the inspected libraries and one matching large-vein injection target. The JetBrains `Nullable` annotation was absent from that library list. Static inspection cannot verify loader behavior, networking, startup or saving on a dedicated server.
+
 ## Terralith 2.5.8
 
 The **community.2** JAR was built with Java 21 and NeoForge 21.1.269. A separate development client on **21.1.122** loaded it from `mods/` with [Terralith 2.5.8](https://modrinth.com/datapack/terralith/version/MuJMtPGQ) and a read-only [test observer](../verification/terralith/Verification.java). The client ran offline with the same external asset limitations as the earlier session. No Terralith data is bundled here. The 22 default rule files matched community.1 byte for byte.

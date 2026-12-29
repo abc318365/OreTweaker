@@ -1,0 +1,13 @@
+{
+  "commands.oretweaker.inspect": "%s 在 %s 中有 %s 个匹配的放置特征",
+  "commands.oretweaker.coverage": "%s 在 %s 的 %s / %s 个候选群系中有匹配的放置特征",
+  "commands.oretweaker.missing": "有 %s 个群系未匹配 · 第 %s/%s 页",
+  "commands.oretweaker.tags": "#minecraft:is_overworld %s · #c:is_overworld %s",
+  "commands.oretweaker.yes": "是",
+  "commands.oretweaker.no": "否",
+  "commands.oretweaker.shared": " · 同一特征还包含 %s",
+  "commands.oretweaker.more": "（还有 %s 项）",
+  "commands.oretweaker.bad_page": "页码超出范围，最后一页为第 %s 页。",
+  "commands.oretweaker.scope": "只检查标准地下矿脉规则。自定义生成器、大型矿脉和已有方块不计入结果。",
+  "commands.oretweaker.untagged": "OVERWORLD 未覆盖此群系，请检查 biomeWhitelist 中是否写入了它的 ID。"
+}

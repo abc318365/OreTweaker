@@ -14,7 +14,27 @@ Only want to disable a few ores? Start with an empty `data/` directory after mov
 
 For example, [AllTheOres 3.1.7](https://github.com/AllTheMods/AllTheOres/blob/b82085be8c8e3bc9ed3148d40514555638bac563/src/generated/resources/data/alltheores/worldgen/configured_feature/ore_tin.json) groups stone, deepslate, Nether, End and other tin targets with raw tin blocks in one configured feature. Its [Overworld modifier](https://github.com/AllTheMods/AllTheOres/blob/b82085be8c8e3bc9ed3148d40514555638bac563/src/generated/resources/data/alltheores/neoforge/biome_modifier/tin_overworld.json) adds the matching placement in the underground ores step. Using `alltheores:tin_ore` in a removal rule selects the **whole feature wherever it is installed**. Biome filters limit newly added placements only. For a single dimension, check the original mod's controls or override the relevant biome modifier in your pack. These observations come from its published data. The integration tests used a separate fixture mod.
 
+## Inspecting placements
+
+From community.3, use commands in a disposable world with cheats enabled or permission level 2. They read the current biome settings, send results to the caller and leave configuration and ore blocks alone. The same target test is used for replacement. Check **before** adding a replacement to see what it would remove. After the world has reopened, only the remaining features are visible.
+
+| Command | Result |
+| --- | --- |
+| `/oretweaker inspect minecraft:diamond_ore` | Show matching placements at the command source's biome, including other ore targets on the same placement. |
+| `/oretweaker inspect minecraft:iron_ore minecraft:plains` | Inspect a registered biome directly, even if it is far away. The biome ID is optional and can include a mod namespace. |
+| `/oretweaker coverage minecraft:iron_ore` | Count the possible biomes of the current dimension that have a match. List the first six unmatched names in sorted order. |
+| `/oretweaker coverage minecraft:emerald_ore 2` | Request the next six when a second page exists. Emerald is deliberately restricted to certain biomes. |
+| `/execute in minecraft:the_nether run oretweaker coverage minecraft:ancient_debris` | Ask about another dimension. |
+
+Inspection prints up to eight placements with up to ten additional target IDs each. An inline feature without a registry key appears as `<inline>`. The numeric command result is the full matching placement count for `inspect` and the number of covered biomes for `coverage`. A zero can be intentional. A page beyond the last one reports an error.
+
+The two underground steps can include placements added by other mods and data packs. Only standard ore and scattered ore targets are recognized. Possible biomes come from the dimension's biome source. Counts do not measure biome area, actual ore blocks or placement success. Check heights, fillers, rarity and air exposure separately. Existing chunks, giant veins, structures and custom generators are outside this check.
+
+For instance, [Mekanism's generator](https://github.com/mekanism/Mekanism/blob/bc6b1f0458500a696efffc1cee165329140b7038/src/main/java/mekanism/common/world/ResizableOreFeature.java) uses its own configuration. A zero here does not rule out its deposits. Check the mod's [world configuration](https://github.com/mekanism/Mekanism/blob/bc6b1f0458500a696efffc1cee165329140b7038/src/main/java/mekanism/common/config/WorldConfig.java) for an ore's `shouldGenerate` setting and the switches for individual vein types. This advice comes from reading that version's source. A full Mekanism pack has not been tested.
+
 ## When a modded biome has no ore
+
+Start with `/oretweaker coverage minecraft:iron_ore`. If it lists an unexpected biome, try `/oretweaker inspect minecraft:iron_ore terralith:deep_warm_ocean`, replacing the final argument with its ID. Look for `#c:is_overworld` when a rule uses the old `OVERWORLD` selector. A missing tag is a clue. The command cannot infer whether an exclusion was intentional.
 
 Run `/neoforge tags minecraft:worldgen/biome query <biome_id>` in a test world with commands enabled. Check all pages for the relevant tag. A replacement rule can remove the original ore everywhere and leave a biome with no new placements if that biome is missing from the whitelist. An explicit ID and a tag can share one whitelist. A matching biome gets one placement per rule even if both selectors match.
 

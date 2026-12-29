@@ -22,6 +22,12 @@ The [NeoForge biome tag update](https://github.com/neoforged/NeoForge/commit/45b
 4. A [biome modifier](https://docs.neoforged.net/docs/1.21.1/worldgen/biomemodifier/) in `neoforge/biome_modifier/` sees prior additions during REMOVE. It removes matching normal and scattered ore placements from the two original underground steps. In MODIFY it appends replacements in a common order so a removal cannot consume its own replacement. Later additions and custom algorithms can bypass this mechanism.
 5. The common Mixin intercepts `OreVeinifier.create`. With giant veins disabled, the returned filler supplies the normal no-match result. The world settings accessor is left untouched because the generation codec also reads it. The Mixin is declared in `neoforge.mods.toml`.
 
+## Reading current placements
+
+Use [NeoForge's game event bus](https://docs.neoforged.net/docs/1.21.1/concepts/events/) for `RegisterCommandsEvent`. See the [source archive for 21.1.269](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-sources.jar), in particular `event/RegisterCommandsEvent.java` and `server/command/TagsCommand.java` under `net/neoforged/neoforge/`. The command tree is rebuilt with the server resources. Resolve block and biome arguments from the event's build context. Read the command source's current level at execution time.
+
+[OreInspection](../src/main/java/com/ewyboy/oretweaker/tweaking/construction/OreInspection.java) reuses the exact decoration steps and predicate in [OreDeconstruction](../src/main/java/com/ewyboy/oretweaker/tweaking/construction/OreDeconstruction.java). A query caches target checks by placed feature identity only for its own lifetime. Coverage uses the biome source's possible set and never loads distant chunks to count blocks. The command reports placements remaining after biome modifiers. It cannot reconstruct a feature that the pack already removed.
+
 ## Compatibility
 
 - [Common tags](https://docs.neoforged.net/docs/1.21.1/resources/server/tags/) now use the `c` namespace and block tag paths are singular. The original 37 dictionary names need eight special tag-name translations. Corrections cover 48 membership differences on the 61 old vanilla biomes. Explicit tags and newer biomes keep their pack-defined meaning. The test fixture records membership facts from Forge 40.2.2's BiomeDictionary. The test resolves nested tags directly from the pinned target SDK.
