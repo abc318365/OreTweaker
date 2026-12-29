@@ -4,11 +4,13 @@
 
 Ore Tweaker lets pack authors change where ores spawn, disable one mod's duplicates or add a deposit to a particular block or biome. This unofficial community port keeps [EwyBoy's 1.18.2 release](https://github.com/EwyBoy/OreTweaker/tree/186d3e1ad83ba53e58f65b826e4d7772b3abefed) and its 3.x JSON format as the reference.
 
-**Community preview 3.5.0-community.1** targets Minecraft Java 1.20.1, Forge 47.2.0 or later in the 47.x line, and Java 17. Single-player world generation has been exercised. Dedicated server and online multiplayer testing remain open. Try the mod in a separate instance and back up existing saves.
+**Community preview 3.5.0-community.2** targets Minecraft Java 1.20.1, Forge 47.2.0 or later in the 47.x line, and Java 17. Single-player world generation has been exercised. Dedicated server and online multiplayer testing remain open. Try the mod in a separate instance and back up existing saves.
+
+**Moving a 3.x pack?** Earlier previews could skip an entire rule file when `spawnRate` exceeded 256. This build accepts values up to 1,024. Review any workarounds that split one rule across files before upgrading. You can [check JSON files offline](docs/CHECKING-PACKS.md) using the mod's parser.
 
 ## Install and configure
 
-1. Put `OreTweaker-1.20.1-3.5.0-community.1.jar` in `mods/`. Keep only one Ore Tweaker JAR. The file ending in `-unobfuscated.jar` is for development.
+1. Put `OreTweaker-1.20.1-3.5.0-community.2.jar` in `mods/`. Keep only one Ore Tweaker JAR. The file ending in `-unobfuscated.jar` is for development.
 2. Launch Forge once. Look inside `config/oretweaker/`. The first launch writes 22 active default files under `data/`, 32 examples under `templates/` and the generator switches in `OreTweaker.toml`.
 3. Close the world before editing. Move superseded files outside `data/`, including backups with a `.json` extension. All JSON files in that directory and its subdirectories contribute rules.
 4. Open the world and explore fresh chunks. Existing chunks keep their blocks. Reopen the world after editing JSON. A server needs a restart. Ordinary `/reload` does not rebuild the world generation registries.

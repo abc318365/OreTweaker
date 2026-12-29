@@ -2,6 +2,38 @@
 
 Use a disposable profile. The [fixtures](../verification/) deliberately include exaggerated rates and non-ore marker blocks to expose generation mistakes. Keep them outside normal modpacks.
 
+## High-count placements
+
+A published [DeceasedCraft rule](https://github.com/TqLxQuanZ/DeceasedCraft/blob/ff675e9524c0aef371e2c9e8e0735f6b6d269dde/config/oretweaker/data/abyss/magma_block.json) uses 500 attempts. The [original generator](https://github.com/EwyBoy/OreTweaker/blob/186d3e1ad83ba53e58f65b826e4d7772b3abefed/src/main/java/com/ewyboy/oretweaker/tweaking/construction/OreReconstruction.java#L263-L277) constructed modifiers directly. Earlier previews rejected the entire file because the modern `minecraft:count` codec accepts at most 256. The [offline parser check](CHECKING-PACKS.md) reproduces that failure without loading the pack.
+
+For larger integer counts the port now uses the vanilla `minecraft:noise_threshold_count` modifier with **the same value in both branches**. Either outcome therefore repeats the same origin the specified number of times. Its threshold calculation uses biome noise and takes no draws from the placement random stream. Using one modifier on one placement also avoids introducing another placed feature and shifting subsequent feature seeds. Rates below 1 still use the original reciprocal rarity filter. Counts up to 256 still use the ordinary count modifier. The 1,024 ceiling is a precaution in these previews, independent of the vanilla threshold codec.
+
+### Controlled sample
+
+1. Create a disposable instance with only [high-count.json](../verification/high-count.json) in `config/oretweaker/data/`. Remove the stock rules and turn off both template switches, automatic deepslate and the giant vein disable switch. Never install this fixture in a regular world. These markers are deliberately dense.
+2. Create a new world with commands, normal terrain and seed `314159265`. Confirm with `/seed`. Run `/execute in minecraft:the_end run forceload add 4032 4032 4095 4095`. Wait for generation, save and quit.
+3. Compare marker positions in the 16 full End chunks with both X and Z in 252 through 255. Read the Anvil section palettes, expand each packed block index in Y, Z, X order and compare the absolute coordinate sets for each color. The rules use End stone, uniform height 24 through 72 and vein size 3. The 256-attempt control follows the two larger rules.
+
+The comparison used the 1.18.2 original sources on Forge 40.2.2 and the distribution JARs installed from `mods/` for Forge 47.4.32 (community.2) and NeoForge 21.1.269 (community.4). All three clients used integrated servers. The other mod in each modern test instance registers test features only in the Overworld.
+
+| Marker | Attempts | Blocks per sample | Y range | Different positions on 1.20.1 | Different positions on 1.21.1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Yellow | 500 | 1,038 | 22–59 | 0 | 0 |
+| Magenta | 257 | 539 | 22–59 | 0 | 0 |
+| Lime | 256 | 539 | 22–58 | 0 | 0 |
+
+All 2,116 marker positions matched separately by color. The same number of magenta and lime blocks appeared at different locations. To verify the result against a single world, sort each color's absolute integer `(x,y,z)` tuples lexicographically and stream their big-endian signed 32-bit components into SHA-256 in that order.
+
+```text
+38c33bff2a982750533e30cc42f8ad404723a8a15d175653a884fcf809529f7d  yellow_concrete
+970009dd632552c0d75921aace1d3d7e20f80ec18684cbe649378c717ffffb85  magenta_concrete
+00c21366bf7c2c44382f2b74e0041282c04468da9d60192fcca6ea9302164022  lime_concrete
+```
+
+The Forge debug log showed both high counts in the two branches of each threshold modifier and a regular count of 256 for lime. The NeoForge client reported one placement for the 500-attempt rule via `/oretweaker inspect minecraft:yellow_concrete minecraft:end_highlands`. In a development client with an INFO log threshold, turning on the mod's debug setting alone may leave the detailed placement JSON hidden.
+
+Each modern build passed 12 focused parser cases, including both sides of the original 256 limit and the new upper limit. A static check against the corresponding installed dedicated libraries found no missing field or method references. Each library list lacked a compile-time nullable annotation. No dedicated server started for this comparison. The old client's first launch logged a duplicate `maxThreads` entry during Forge's own configuration setup. It continued through world creation, generation and save. The client runs used offline development environments with no external asset downloads. The measurements are confined to this sample. They cannot guarantee unchanged terrain or performance elsewhere.
+
 ## Recorded behavior during the port
 
 The reference was the unmodified mod source at [1.18.2-3.4.1](https://github.com/EwyBoy/OreTweaker/commit/186d3e1ad83ba53e58f65b826e4d7772b3abefed) with Forge 40.2.2. Initial port runs used Forge 47.4.32. The clients were ForgeGradle development clients, running offline on a virtual display. Both entered single-player worlds with their integrated servers. The comparison used seed `314159265`, default world type and 8 × 8 full chunks per sampled dimension. Exact counts can vary with the generation order. Compare the conditions and the affected blocks.

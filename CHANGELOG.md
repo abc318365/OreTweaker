@@ -1,5 +1,11 @@
 # Community port for Minecraft 1.20.1
 
+## 3.5.0-community.2 (preview)
+
+- Restore dense legacy ore rules, including 500 attempts per filler. Keep a single placement for each filler and reject rates over 1,024.
+- Review any files previously skipped for exceeding 256 before upgrading. All valid entries in them can now take effect.
+- Include a [read-only pack check](docs/CHECKING-PACKS.md) and [position comparison with the original](docs/VALIDATION.md#high-count-placements).
+
 ## 3.5.0-community.1 (preview)
 
 - Keep the 3.x JSON schema, template values and TOML generator switches.

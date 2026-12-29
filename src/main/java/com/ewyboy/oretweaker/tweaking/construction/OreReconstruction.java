@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
@@ -65,11 +66,21 @@ public final class OreReconstruction {
         return new PlacedFeature(Holder.direct(feature), placement(entry));
     }
 
+    private static PlacementModifier frequency(float rate) {
+        // Preserve 3.x's truncation for fractional counts and its reciprocal rarity rule.
+        if (rate < 1) return RarityFilter.onAverageOnceEvery((int) (1 / rate));
+        int attempts = (int) rate;
+        if (attempts <= 256) return CountPlacement.of(attempts);
+
+        // CountPlacement's data codec stops at 256. Both branches of the vanilla threshold
+        // modifier return the same count without consuming placement RNG. Keeping one placed
+        // feature per filler preserves the seeds of this rule and subsequent rules.
+        return NoiseThresholdCountPlacement.of(0.0, attempts, attempts);
+    }
+
     private static List<PlacementModifier> placement(OreEntry entry) {
         List<PlacementModifier> modifiers = new ArrayList<>();
-        float rate = entry.getSpawnRate();
-        // Preserve 3.x's truncation for fractional counts and its reciprocal rarity rule.
-        modifiers.add(rate < 1 ? RarityFilter.onAverageOnceEvery((int) (1 / rate)) : CountPlacement.of((int) rate));
+        modifiers.add(frequency(entry.getSpawnRate()));
         modifiers.add(InSquarePlacement.spread());
         VerticalAnchor min = VerticalAnchor.absolute(entry.getMinY());
         VerticalAnchor max = VerticalAnchor.absolute(entry.getMaxY());

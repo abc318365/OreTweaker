@@ -30,6 +30,8 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 public final class JSONHandler {
+    // Allow dense 3.x pack rules while catching implausibly large counts before world generation.
+    private static final int MAX_SPAWN_RATE = 1024;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public static void loadComplete() {
@@ -130,8 +132,8 @@ public final class JSONHandler {
         if (entry.getMaxVeinSize() < 1 || entry.getMaxVeinSize() > 64) {
             throw new IllegalArgumentException("maxVeinSize must be 1 to 64");
         }
-        if (!(entry.getSpawnRate() > 0 && entry.getSpawnRate() <= 256)) {
-            throw new IllegalArgumentException("spawnRate must be above 0 and at most 256");
+        if (!(entry.getSpawnRate() > 0 && entry.getSpawnRate() <= MAX_SPAWN_RATE)) {
+            throw new IllegalArgumentException("spawnRate must be above 0 and at most " + MAX_SPAWN_RATE);
         }
         if (!(entry.getDiscardChanceOnAirExposure() >= 0 && entry.getDiscardChanceOnAirExposure() <= 1)) {
             throw new IllegalArgumentException("discardChanceOnAirExposure must be 0 to 1");

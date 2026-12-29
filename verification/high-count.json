@@ -1,0 +1,61 @@
+{
+  "oreConfig": [
+    {
+      "ore": "minecraft:yellow_concrete",
+      "fillers": [
+        "minecraft:end_stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 24,
+      "maxY": 72,
+      "maxVeinSize": 3,
+      "spawnRate": 500,
+      "discardChanceOnAirExposure": 0,
+      "biomeFilters": {
+        "biomeWhitelist": [
+          "END"
+        ],
+        "biomeBlacklist": []
+      },
+      "replace": false
+    },
+    {
+      "ore": "minecraft:magenta_concrete",
+      "fillers": [
+        "minecraft:end_stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 24,
+      "maxY": 72,
+      "maxVeinSize": 3,
+      "spawnRate": 257,
+      "discardChanceOnAirExposure": 0,
+      "biomeFilters": {
+        "biomeWhitelist": [
+          "END"
+        ],
+        "biomeBlacklist": []
+      },
+      "replace": false
+    },
+    {
+      "ore": "minecraft:lime_concrete",
+      "fillers": [
+        "minecraft:end_stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 24,
+      "maxY": 72,
+      "maxVeinSize": 3,
+      "spawnRate": 256,
+      "discardChanceOnAirExposure": 0,
+      "biomeFilters": {
+        "biomeWhitelist": [
+          "END"
+        ],
+        "biomeBlacklist": []
+      },
+      "replace": false
+    }
+  ]
+}
