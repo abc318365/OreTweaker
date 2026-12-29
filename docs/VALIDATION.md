@@ -1,10 +1,47 @@
 # Verification on Minecraft 1.21.1
 
+## Terralith 2.5.8
+
+The **community.2** JAR was built with Java 21 and NeoForge 21.1.269. A separate development client on **21.1.122** loaded it from `mods/` with [Terralith 2.5.8](https://modrinth.com/datapack/terralith/version/MuJMtPGQ) and a read-only [test observer](../verification/terralith/Verification.java). The client ran offline with the same external asset limitations as the earlier session. No Terralith data is bundled here. The 22 default rule files matched community.1 byte for byte.
+
+[Issue #93](https://github.com/EwyBoy/OreTweaker/issues/93) describes the need to maintain long whitelists manually. On this installation, both the vanilla and common Overworld tags covered **94 of 95** Terralith biomes. They missed `terralith:deep_warm_ocean`. The command `/execute if biome 7066 18 -462 terralith:deep_warm_ocean` succeeded. Both `/execute unless biome 7066 18 -462 #minecraft:is_overworld` and the equivalent check for `#c:is_overworld` succeeded there too. One extra ID is sufficient alongside `OVERWORLD` in this version.
+
+### Method
+
+1. Use fresh worlds with seed `314159265`, commands enabled and default terrain. Apply the stock rules plus the same [three marker rules](../verification/terralith/tag-probes.json) in both. These markers belong only in disposable test worlds. Change the first gold whitelist to `["#minecraft:is_badlands"]` in **both** worlds to isolate the ocean change. Leave all generator switches and numeric settings at defaults.
+2. In the second world use the [13 preset files](../examples/terralith-2.5.8/data). Relative to step 1 this adds one ocean ID to 24 Overworld whitelists. Both runs loaded 43 placements and 23 replacements.
+3. In each world use `/forceload add 6976 -512 7103 -385`. Save and quit. Inspect full chunks X 436 through 443 and Z −32 through −25. Count regular and deepslate ore blocks. Each 4 × 4 × 4 stored biome cell must have all 26 neighbors in the same biome inside the sample to count as interior. That excludes uncertain edges from Minecraft's block-level biome lookup. It cannot determine the origin of a vein.
+4. The first world also sampled 64 origin chunks and 16 chunks around a modded badlands biome. It used the commands `/forceload add -64 -64 63 63` and `/forceload add 5792 1248 5855 1311`.
+
+### Findings
+
+The observer measured 14 feature selections per registered Terralith biome. In the first world all 1,330 comparisons agreed with tag membership. In the second, the observer still used the **original tag-only expectation**. Its nine differences were the three diamond placements, three iron placements, two ordinary gold placements and one ordinary copper placement, each increasing from 94 biomes to 95. The five controls retained their original totals. The explicit Overworld whitelist covered 94, its inverse covered one, the mountain rules covered 14 each, and the first gold rule covered six.
+
+The biome identifier grids matched across the two 64-chunk samples. Of the 32,138 deep warm ocean cells, 23,524 were interior and 4,141 of those were below Y 32.
+
+| Ore blocks in interior cells | Without ocean ID | With ocean ID |
+| --- | ---: | ---: |
+| Coal | 0 | 170 |
+| Copper | 99 | 430 |
+| Diamond | 0 | 69 |
+| Emerald | 0 | 0 |
+| Gold | 0 | 286 |
+| Iron | 0 | 706 |
+| Lapis | 0 | 309 |
+| Redstone | 0 | 128 |
+| **Total** | **99** | **2,098** |
+
+These are fixed samples, not predictions of global ore rates. The origin sample contained 3,538 blue whitelist markers and no red markers in Terralith cells. Near the canyon the tag check failed at the exact point returned by `/locate biome`. F3 identified an adjacent volcanic biome. At `5814 150 1274` the game confirmed both the canyon biome and the badlands tag. Eight gold ore blocks at Y 40 or higher lay in canyon cells, all near the edge. This sample confirms feature selection for the tag but gives no reliable measure of bonus gold yield. Other Terralith releases and complete modpacks were not tested.
+
+## Earlier coverage on NeoForge 21.1.269
+
+The following results are for **community.1**. All 59 Java class files in community.2 are identical. Only the manifest version and the NeoForge dependency range changed. The build reused this evidence without repeating the unit suite or the earlier worlds.
+
 The mod was built with Java 21 and NeoForge 21.1.269. Gradle ran 75 tests, with zero skipped or failed. One test checks 37 dictionary names across 61 original vanilla biomes. Its 2,257 pairs include all 235 positive memberships. It separately checks the unmodified meaning of explicit tags.
 
 ## Client setup
 
-A separate ModDevGradle project contained a small test mod and the [fixture data](../verification/foreign-ores/data). The only Ore Tweaker code was the unmodified [preview JAR](PREVIEW.md) installed in `run/client/mods/`. The test mod registered `oreport_test:tin_ore`, `oreport_test:deepslate_tin_ore` and `oreport_test:silver_ore`. Its two standard features used brown and magenta concrete as visible targets in different underground decoration steps. This avoids needing another mod's artwork, ore distribution or license.
+A separate ModDevGradle project contained a small test mod and the [fixture data](../verification/foreign-ores/data). The only Ore Tweaker code was the unmodified [community.1 JAR](https://github.com/abc318365/OreTweaker/blob/fc7c3aede6eddebe9815f635fcd15a33efae27a3/docs/PREVIEW.md) installed in `run/client/mods/`. The test mod registered `oreport_test:tin_ore`, `oreport_test:deepslate_tin_ore` and `oreport_test:silver_ore`. Its two standard features used brown and magenta concrete as visible targets in different underground decoration steps. This avoids needing another mod's artwork, ore distribution or license.
 
 The client ran offline on a virtual display with an empty external asset index. There were missing icon, sound and authentication warnings. From the title screen, creation, entry, commands, exit, reopening and conversion of a disposable save were exercised in the same client session. The integrated server enabled `oretweaker:generated`. Neither a regular dedicated server nor a logged-in launcher or online multiplayer was tested.
 

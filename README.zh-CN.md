@@ -4,11 +4,13 @@
 
 当整合包里有几个模组同时生成同一种矿石时，你可以只保留其中一种，也可以调整矿脉大小、生成高度、替换方块和适用群系。本分支以 [EwyBoy 的 1.18.2 原版 3.4.1](https://github.com/EwyBoy/OreTweaker/tree/186d3e1ad83ba53e58f65b826e4d7772b3abefed) 为基线，沿用 3.x 配置格式。
 
-**3.5.0-community.1 为非官方预览版。** 目标环境为 Minecraft Java 1.21.1、NeoForge 21.1.269 和 Java 21。1.20.1 请使用[独立的 Forge 版本](https://github.com/abc318365/OreTweaker/tree/preview/forge-1.20.1)。已实际进入单人世界检查生成。普通专用服务器和在线多人尚未验证。建议先用独立实例和存档副本，切勿直接覆盖主存档。
+**3.5.0-community.2 为非官方预览版。** 目标环境为 Minecraft Java 1.21.1、NeoForge 21.1.122 或更高的 21.1 版本和 Java 21。1.20.1 请使用[独立的 Forge 版本](https://github.com/abc318365/OreTweaker/tree/preview/forge-1.20.1)。已实际进入单人世界检查生成。普通专用服务器和在线多人尚未验证。建议先用独立实例和存档副本，切勿直接覆盖主存档。
+
+**使用 Terralith 2.5.8 时**，深暖水域缺少主世界标签，普通主世界规则会漏掉这个群系。[可选配置和中文说明](examples/terralith-2.5.8/README.md)只调整 Ore Tweaker 的白名单，还会让恶地标签成员享受额外金矿。已自定义矿脉参数时，请按说明手动改名单。升级模组版本不会自动替换你的配置。
 
 ## 开始使用
 
-1. 把 `OreTweaker-1.21.1-neoforge-3.5.0-community.1.jar` 放入 `mods/`，只保留一个版本。
+1. 把 `OreTweaker-1.21.1-neoforge-3.5.0-community.2.jar` 放入 `mods/`，只保留一个版本。
 2. 先启动到标题页。打开 `config/oretweaker/`。初次启动会在 `data/` 生成 22 份生效的默认配置，在 `templates/` 生成 32 份示例，并写入 `OreTweaker.toml`。
 3. 回到标题页，在 `data/` 下编辑 JSON。该目录及子目录里的所有 `.json` 都会生效。备份请移到外面的 `backup/`。从旧版迁入时，用原来的 `data/` 整体替换默认目录，检查模组和方块 ID 是否变化。需要保留的开关另行迁移到 TOML。
 4. 重新进入世界后到未探索区域查看。已有区块的方块会保留。普通 `/reload` 无法重建世界生成注册表，改完 JSON 需要重开存档，服务器需要重启。

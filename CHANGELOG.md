@@ -1,4 +1,10 @@
-# Community port for Minecraft 1.20.1
+# Community port for Minecraft 1.21.1 on NeoForge
+
+## 3.5.0-community.2 (preview)
+
+- Lower the NeoForge dependency floor from 21.1.269 to 21.1.122. The Java classes are unchanged.
+- Add an [optional set of whitelists](examples/terralith-2.5.8/README.md) for the missing deep warm ocean and bonus gold in badlands. Existing configurations remain untouched.
+- Record a [controlled comparison](docs/VALIDATION.md#terralith-258) in the same 64 chunks of two new worlds with Terralith 2.5.8.
 
 ## 3.5.0-community.1 (preview)
 

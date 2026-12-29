@@ -1,0 +1,61 @@
+{
+  "oreConfig": [
+    {
+      "ore": "minecraft:blue_concrete",
+      "fillers": [
+        "minecraft:stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 12,
+      "maxY": 24,
+      "spawnRate": 12,
+      "maxVeinSize": 10,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": [
+          "#minecraft:is_overworld"
+        ]
+      },
+      "replace": false
+    },
+    {
+      "ore": "minecraft:red_concrete",
+      "fillers": [
+        "minecraft:stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 12,
+      "maxY": 24,
+      "spawnRate": 12,
+      "maxVeinSize": 10,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [
+          "#minecraft:is_overworld"
+        ],
+        "biomeWhitelist": []
+      },
+      "replace": false
+    },
+    {
+      "ore": "minecraft:orange_concrete",
+      "fillers": [
+        "minecraft:stone"
+      ],
+      "distribution": "UNIFORM",
+      "minY": 28,
+      "maxY": 40,
+      "spawnRate": 12,
+      "maxVeinSize": 10,
+      "discardChanceOnAirExposure": 0.0,
+      "biomeFilters": {
+        "biomeBlacklist": [],
+        "biomeWhitelist": [
+          "#minecraft:is_mountain"
+        ]
+      },
+      "replace": false
+    }
+  ]
+}

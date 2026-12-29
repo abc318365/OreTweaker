@@ -8,6 +8,12 @@ Use JDK 21 and run `./gradlew clean build` or `gradlew.bat clean build`. Install
 
 The [official 1.21.1 MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/tree/90b2b51b593c2dd1f03c6267000d2dd9c1f3cf66) and the [versioned developer guide](https://docs.neoforged.net/docs/1.21.1/gettingstarted/modfiles/) describe the build model and metadata. This branch retains the checksum-pinned Gradle wrapper used during the Forge port, including its [license](../gradle/wrapper/LICENSE) and [notice](../gradle/wrapper/NOTICE). Original MIT attribution is included in the mod JAR. The build bundles no game assets, loader libraries or test mods.
 
+## Runtime version range
+
+The build continues to compile against 21.1.269. The first preview also required that exact build or newer in the 21.1 series. That prevented loading on earlier 1.21.1 packs, including versions listed in the [Enigmatica 10 changelog](https://github.com/EnigmaticaModpacks/Enigmatica10/blob/9c3497fd678a56ef3e7eee22ac898c09e9950e84/CHANGELOG.md).
+
+The [NeoForge biome tag update](https://github.com/neoforged/NeoForge/commit/45bfd65f19a38e584b3197bb394ed04b4739b192) shipped in 21.1.122. The 21.1.121 data classified swamps differently. The sets of referenced IDs in all 80 common biome tags in the source artifacts for 21.1.122, 21.1.170, 21.1.209 and 21.1.252 match 21.1.269. This comparison does not establish binary compatibility. See [the measurements](VALIDATION.md) for the two builds actually started.
+
 ## Lifecycle
 
 1. NeoForge injects the mod event bus and container. Register the modifier's `MapCodec` on the mod bus. Register the [common config](https://docs.neoforged.net/docs/1.21.1/misc/config/) at the old path. At load completion, generate only missing files and save the one-shot switches together. In this loader, setting a config value alone does not persist it.

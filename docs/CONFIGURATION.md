@@ -14,6 +14,12 @@ Only want to disable a few ores? Start with an empty `data/` directory after mov
 
 For example, [AllTheOres 3.1.7](https://github.com/AllTheMods/AllTheOres/blob/b82085be8c8e3bc9ed3148d40514555638bac563/src/generated/resources/data/alltheores/worldgen/configured_feature/ore_tin.json) groups stone, deepslate, Nether, End and other tin targets with raw tin blocks in one configured feature. Its [Overworld modifier](https://github.com/AllTheMods/AllTheOres/blob/b82085be8c8e3bc9ed3148d40514555638bac563/src/generated/resources/data/alltheores/neoforge/biome_modifier/tin_overworld.json) adds the matching placement in the underground ores step. Using `alltheores:tin_ore` in a removal rule selects the **whole feature wherever it is installed**. Biome filters limit newly added placements only. For a single dimension, check the original mod's controls or override the relevant biome modifier in your pack. These observations come from its published data. The integration tests used a separate fixture mod.
 
+## When a modded biome has no ore
+
+Run `/neoforge tags minecraft:worldgen/biome query <biome_id>` in a test world with commands enabled. Check all pages for the relevant tag. A replacement rule can remove the original ore everywhere and leave a biome with no new placements if that biome is missing from the whitelist. An explicit ID and a tag can share one whitelist. A matching biome gets one placement per rule even if both selectors match.
+
+For example, with Terralith 2.5.8, `["OVERWORLD", "terralith:deep_warm_ocean"]` adds the missing biome without changing any shared tags. This [optional preset](../examples/terralith-2.5.8/README.md) shows the exact changes. If a pack intentionally excludes the ocean, leave it out.
+
 ## Rules
 
 Each file contains an object with one `oreConfig` array. Multiple entries may use the same ore. All entries that request replacement contribute to the removal set. Successful placements are then added in file and entry order.

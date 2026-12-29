@@ -16,7 +16,7 @@ license="MIT"
 [[dependencies.oretweaker]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.269,21.2)"
+    versionRange="[21.1.122,21.2)"
     ordering="NONE"
     side="BOTH"
 
