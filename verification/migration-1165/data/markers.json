@@ -1,0 +1,40 @@
+{
+  "oreConfig": [
+    {
+      "ore": "minecraft:yellow_concrete",
+      "filler": "minecraft:end_stone",
+      "minY": 24,
+      "maxY": 73,
+      "maxVeinSize": 1,
+      "spawnRate": 500,
+      "biomeWhitelist": [
+        "END"
+      ],
+      "biomeBlacklist": []
+    },
+    {
+      "ore": "minecraft:magenta_concrete",
+      "filler": "minecraft:end_stone",
+      "minY": 24,
+      "maxY": 73,
+      "maxVeinSize": 1,
+      "spawnRate": 257,
+      "biomeWhitelist": [
+        "END"
+      ],
+      "biomeBlacklist": []
+    },
+    {
+      "ore": "minecraft:lime_concrete",
+      "filler": "minecraft:end_stone",
+      "minY": 24,
+      "maxY": 73,
+      "maxVeinSize": 2,
+      "spawnRate": 256,
+      "biomeWhitelist": [
+        "END"
+      ],
+      "biomeBlacklist": []
+    }
+  ]
+}

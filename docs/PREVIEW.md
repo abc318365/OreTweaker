@@ -1,18 +1,20 @@
 # NeoForge 1.21.1 · Single-player preview
 
-[Download OreTweaker-1.21.1-neoforge-3.5.0-community.4.jar](https://raw.githubusercontent.com/abc318365/OreTweaker/refs/heads/preview/neoforge-1.21.1/preview/OreTweaker-1.21.1-neoforge-3.5.0-community.4.jar)
+[Download OreTweaker-1.21.1-neoforge-3.5.0-community.5.jar](https://raw.githubusercontent.com/abc318365/OreTweaker/refs/heads/preview/neoforge-1.21.1/preview/OreTweaker-1.21.1-neoforge-3.5.0-community.5.jar)
 
-Use **Minecraft Java 1.21.1, NeoForge 21.1.122 or a newer 21.1 build, and Java 21**. The JAR is 105,975 bytes. Its SHA-256 is
+Use **Minecraft Java 1.21.1, NeoForge 21.1.122 or a newer 21.1 build, and Java 21**. The JAR is 106,566 bytes. Its SHA-256 is
 
 ```text
-fdd4ff6516c14103556a9a7d042b5d26b95074547f474a1fab4a5c84ec0811f1
+759147132dc749d39dd0ab21bf8381f4265a4ba1c832f0aa58ddfa17f6111e82
 ```
 
 Check the file with `Get-FileHash -Algorithm SHA256` in PowerShell, `sha256sum` on Linux or `shasum -a 256` on macOS. Use one Ore Tweaker JAR in a separate instance's `mods/` folder. If upgrading, remove the older JAR first and keep your configuration. For Minecraft 1.20.1 use the [Forge preview](https://github.com/abc318365/OreTweaker/tree/preview/forge-1.20.1).
 
 **Back up your world and configuration.** First launch generates 22 active rule files. Move them to `config/oretweaker/backup/` before adding your own if you want to change only one ore. Read the [configuration guide](CONFIGURATION.md).
 
-**3.5.0-community.4** restores support for legacy rules above 256 attempts. Before updating, check whether you had split those rules into smaller ones. Old files that were skipped can now take effect. See the [offline check](CHECKING-PACKS.md) and [comparison with 1.18.2](VALIDATION.md#high-count-placements). This JAR ran in a NeoForge 21.1.269 development client with Java 21. Prior testing on 21.1.122 used earlier JARs.
+**3.5.0-community.5** catches misplaced biome whitelist and blacklist fields. Inspect your pack with the [same parser](CHECKING-PACKS.md) before generating new chunks. An invalid file is skipped in full. The [1.16.5 conversion tool](MIGRATING-1165.md) is optional and independent of the game. The distribution JAR ran in a NeoForge 21.1.269 development client using Java 21. See the [new comparison](VALIDATION.md#legacy-filter-migration).
+
+[3.5.0-community.4](https://github.com/abc318365/OreTweaker/tree/d38991437c7c2230b456349c1fde7df76dce11b5) restored support for legacy rules above 256 attempts. Before updating, check whether you had split those rules into smaller ones. Old files that were skipped can now take effect. See the [offline check](CHECKING-PACKS.md) and [comparison with 1.18.2](VALIDATION.md#high-count-placements). This JAR ran in a NeoForge 21.1.269 development client with Java 21. Prior testing on 21.1.122 used earlier JARs.
 
 ## Optional Terralith 2.5.8 preset
 

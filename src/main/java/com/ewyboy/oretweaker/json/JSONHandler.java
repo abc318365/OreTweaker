@@ -95,6 +95,7 @@ public final class JSONHandler {
                 || !root.getAsJsonObject().has("oreConfig") || !root.getAsJsonObject().get("oreConfig").isJsonArray()) {
             throw new IllegalArgumentException("Expected an object containing an oreConfig array");
         }
+        checkFilterKeys(root.getAsJsonObject(), true);
         List<Rule> rules = new ArrayList<>();
         for (JsonElement element : root.getAsJsonObject().getAsJsonArray("oreConfig")) {
             String location = source + " oreConfig[" + rules.size() + "]";
@@ -124,6 +125,10 @@ public final class JSONHandler {
             if (!object.has("replace")) entry.setReplace(true);
             return new Rule(source, entry, true);
         }
+        if (object.has("filler") && !object.has("fillers")) {
+            throw new IllegalArgumentException("Found 2.x filler. Migrate the whole rule to 3.x, including its biomeFilters");
+        }
+        checkFilterKeys(object, false);
         if (entry.getFillers() == null || entry.getFillers().isEmpty()
                 || entry.getFillers().stream().anyMatch(s -> s == null || s.isBlank())) {
             throw new IllegalArgumentException("Expected a non-empty fillers array");
@@ -146,6 +151,27 @@ public final class JSONHandler {
         validateSelectors(entry.getBiomeFilter().getBiomeWhitelist());
         validateSelectors(entry.getBiomeFilter().getBiomeBlacklist());
         return new Rule(source, entry, false);
+    }
+
+    // Gson otherwise drops these keys. A copied 2.x whitelist could silently become unrestricted.
+    private static void checkFilterKeys(JsonObject object, boolean fileRoot) {
+        for (String key : object.keySet()) {
+            if (!fileRoot && key.equals("biomeFilters")) continue;
+            if (key.equalsIgnoreCase("biomeFilters") || key.equalsIgnoreCase("biomeFilter")
+                    || key.equalsIgnoreCase("biomeWhitelist") || key.equalsIgnoreCase("biomeBlacklist")) {
+                throw new IllegalArgumentException("Misplaced " + key
+                        + ". Put biomeWhitelist and biomeBlacklist inside each active ore's biomeFilters object");
+            }
+        }
+        if (!object.has("biomeFilters") || !object.get("biomeFilters").isJsonObject()) return;
+        for (String key : object.getAsJsonObject("biomeFilters").keySet()) {
+            if (key.equals("biomeWhitelist") || key.equals("biomeBlacklist")) continue;
+            if (key.equalsIgnoreCase("biomeWhitelist") || key.equalsIgnoreCase("biomeBlacklist")
+                    || key.equalsIgnoreCase("whitelist") || key.equalsIgnoreCase("blacklist")) {
+                throw new IllegalArgumentException("Unknown biomeFilters key " + key
+                        + ". Use biomeWhitelist or biomeBlacklist");
+            }
+        }
     }
 
     private static void validateSelectors(List<String> selectors) {
